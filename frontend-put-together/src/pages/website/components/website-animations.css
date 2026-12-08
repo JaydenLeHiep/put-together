@@ -1,5 +1,35 @@
-/* Scroll reveals: content remains visible until observation is enabled. */
+/* =========================================================
+   Typography and accessibility
+   ========================================================= */
+
+.lila-website {
+  -webkit-font-smoothing: antialiased;
+}
+
+.lila-website .website-heading {
+  text-wrap: balance;
+}
+
+.lila-website a,
+.lila-website button,
+.lila-website summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lila-website a:focus-visible,
+.lila-website button:focus-visible,
+.lila-website summary:focus-visible {
+  outline: 2px solid #8276d1;
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   Scroll reveal
+   Direction, distance and duration come from Reveal props.
+   ========================================================= */
+
 .lila-website .website-reveal {
+  --reveal-travel-factor: 1;
   opacity: 1;
   transform: none;
 }
@@ -7,8 +37,8 @@
 .lila-website .website-reveal[data-reveal="pending"] {
   opacity: 0;
   transform: translate3d(
-    var(--reveal-x, 0px),
-    var(--reveal-y, 18px),
+    calc(var(--reveal-x, 0px) * var(--reveal-travel-factor)),
+    calc(var(--reveal-y, 24px) * var(--reveal-travel-factor)),
     0
   );
 }
@@ -17,50 +47,68 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 550ms ease var(--reveal-delay, 0ms),
-    transform 550ms cubic-bezier(0.22, 1, 0.36, 1)
+    opacity var(--reveal-duration, 700ms)
+      ease var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 700ms)
+      cubic-bezier(0.22, 1, 0.36, 1)
       var(--reveal-delay, 0ms);
 }
 
-/* Keep keyboard-focused content visible. */
-.lila-website .website-reveal[data-reveal]:focus-within {
+/* Keep keyboard-focused content and anchor targets visible. */
+
+.lila-website .website-reveal[data-reveal]:focus-within,
+.lila-website .website-reveal[data-reveal]:has(:target) {
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-/* Hero: one gentle entrance per page mount. */
+/* Shorter movement on small screens. */
+
+@media (max-width: 639px) {
+  .lila-website .website-reveal {
+    --reveal-travel-factor: 0.6;
+  }
+}
+
+/* =========================================================
+   Hero text entrance
+   ========================================================= */
+
 @keyframes lila-hero-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 12px, 0);
   }
 
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 
 .lila-website .website-hero-enter {
   animation:
-    lila-hero-enter 650ms cubic-bezier(0.22, 1, 0.36, 1)
+    lila-hero-enter 600ms cubic-bezier(0.22, 1, 0.36, 1)
     var(--hero-delay, 0ms) both;
 }
 
 .lila-website .website-hero-delay-1 {
-  --hero-delay: 80ms;
+  --hero-delay: 60ms;
 }
 
 .lila-website .website-hero-delay-2 {
-  --hero-delay: 160ms;
+  --hero-delay: 120ms;
 }
 
 .lila-website .website-hero-delay-3 {
-  --hero-delay: 240ms;
+  --hero-delay: 180ms;
 }
 
-/* Small button movement, without affecting its existing colors. */
+/* =========================================================
+   Buttons and cards
+   ========================================================= */
+
 .lila-website .website-button {
   transition:
     transform 180ms ease,
@@ -70,52 +118,16 @@
     box-shadow 180ms ease;
 }
 
-/* Card movement stays separate from the Reveal wrapper. */
 .lila-website .website-card {
   transition:
     transform 220ms ease,
     box-shadow 220ms ease,
-    background-color 220ms ease,
     border-color 220ms ease;
 }
 
-/* Navigation underline. */
-.lila-website .website-nav-link {
-  position: relative;
-}
-
-.lila-website .website-nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -7px;
-  height: 2px;
-  background: #e8c84a;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 180ms ease;
-}
-
-.lila-website .website-nav-link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* Hover movement only on devices with a precise pointer. */
-@media (hover: hover) and (pointer: fine) {
-  .lila-website .website-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgb(26 39 68 / 12%);
-  }
-
-  .lila-website .website-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgb(26 39 68 / 9%);
-  }
-
-  .lila-website .website-nav-link:hover::after {
-    transform: scaleX(1);
-  }
+.lila-website .website-card:focus-within {
+  border-color: #b7afd5;
+  box-shadow: 0 8px 20px rgb(33 28 87 / 6%);
 }
 
 .lila-website .website-button:active {
@@ -123,25 +135,180 @@
   box-shadow: none;
 }
 
-/* Anchor targets stay below the sticky navigation. */
+/* =========================================================
+   Photos
+   ========================================================= */
+
+.lila-website .website-photo-image {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   Navbar
+   ========================================================= */
+
+.lila-website .website-header {
+  transition:
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+.lila-website .website-header[data-scrolled="true"] {
+  border-color: #ded9ec;
+  box-shadow: 0 5px 20px rgb(33 28 87 / 7%);
+}
+
+.lila-website .website-nav-link {
+  position: relative;
+}
+
+.lila-website .website-nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  background: #edc52f;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.lila-website .website-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   Mobile menu
+   ========================================================= */
+
+@keyframes lila-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lila-website .website-menu-enter {
+  animation: lila-menu-enter 220ms ease-out both;
+}
+
+/* =========================================================
+   Disclosure / expandable content
+   ========================================================= */
+
+.lila-website .website-disclosure-icon {
+  transition: transform 220ms ease;
+}
+
+.lila-website .website-disclosure[open]
+  > summary
+  .website-disclosure-icon {
+  transform: rotate(180deg);
+}
+
+@keyframes lila-disclosure-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lila-website .website-disclosure[open]
+  > .website-disclosure-content {
+  animation: lila-disclosure-enter 220ms ease-out;
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.lila-website footer a {
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.lila-website footer a:hover {
+  color: #edc52f;
+}
+
+/* =========================================================
+   Hover effects: mouse / precise pointers only
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  .lila-website .website-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgb(33 28 87 / 10%);
+  }
+
+  .lila-website .website-button:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .lila-website .website-card:hover {
+    transform: translateY(-3px);
+    border-color: #b7afd5;
+    box-shadow: 0 10px 24px rgb(33 28 87 / 7%);
+  }
+
+  .lila-website .website-photo:hover .website-photo-image {
+    transform: scale(1.025);
+  }
+
+  .lila-website .website-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================
+   Native anchor spacing
+   Smooth scrolling is handled by useWebsiteScroll.
+   ========================================================= */
+
 .lila-website section[id],
-.lila-website footer[id] {
+.lila-website footer[id],
+.lila-website article[id],
+.lila-website details[id] {
   scroll-margin-top: 112px;
 }
 
-/* Accessibility: remove these animations when requested. */
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
   .lila-website .website-reveal[data-reveal],
   .lila-website .website-hero-enter,
   .lila-website .website-button,
-  .lila-website .website-card {
+  .lila-website .website-card,
+  .lila-website .website-photo-image,
+  .lila-website .website-menu-enter {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .lila-website .website-nav-link::after {
+  .lila-website .website-header,
+  .lila-website .website-disclosure-content,
+  .lila-website .website-disclosure-icon,
+  .lila-website .website-nav-link::after,
+  .lila-website footer a {
+    animation: none !important;
     transition: none !important;
   }
 }

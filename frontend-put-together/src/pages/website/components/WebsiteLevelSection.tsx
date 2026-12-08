@@ -1,155 +1,70 @@
-import { useState } from "react";
-import { LEVELS } from "./Constants";
-import { Reveal } from "../components/Hooks";
+import { COURSES, CONTACT } from "./Constants";
+import { Reveal } from "./Hooks";
+import WebsiteDisclosure from "./WebsiteDisclosure";
+import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteLevelSection() {
-  const [active, setActive] = useState(0);
-  const level = LEVELS[active];
-
   return (
-    <section id="niveaus" className="bg-[#FCFBF8] py-24 px-8">
-      <div className="mx-auto max-w-[1280px]">
-
-        {/* Header */}
-        <Reveal>
-          <div className="mb-14">
-            <div className="text-[12px] uppercase tracking-[0.22em] text-[#8a8070] font-semibold mb-4">
-              Lorem Ipsum
-            </div>
-
-            <h2
-              className="text-[#1a2744] leading-[1.2]"
-              style={{
-                fontFamily: "Georgia, serif",
-                fontSize: "clamp(30px, 3vw, 44px)",
-                fontWeight: 700,
-              }}
+    <WebsiteSection
+      id="khoa-hoc"
+      title="Khóa học tiếng Đức A1 – B2"
+      description="Theo khung GER, luyện đều bốn kỹ năng Nghe – Nói – Đọc – Viết, để sử dụng trong cuộc sống, học nghề và công việc."
+    >
+      <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {COURSES.map((course, index) => (
+          <Reveal
+            key={course.level}
+            direction="up"
+            distance={20}
+            duration={650}
+            delay={index * 65}
+            className="h-full min-w-0"
+          >
+            <article
+              id={`khoa-${course.level.toLowerCase()}`}
+              className="flex h-full scroll-mt-28 flex-col rounded-lg border-t-4 border-[#393381] bg-[#f5f4fa] p-6"
             >
-              Lorem ipsum dolor sit amet consectetur.
-            </h2>
-          </div>
-        </Reveal>
+              <p className="text-3xl font-extrabold tracking-tight text-[#393381]">
+                {course.level}
+              </p>
 
-        {/* Tab layout */}
-        <div className="grid lg:grid-cols-[280px_1fr] gap-0.5 items-stretch min-h-[400px]">
+              <h3 className="mt-3 text-base font-bold leading-6 text-[#211e35] sm:min-h-12">
+                {course.title}
+              </h3>
 
-          {/* Tab buttons */}
-          <div className="flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible">
-            {LEVELS.map((l, i) => (
-              <button
-                key={l.code}
-                onClick={() => setActive(i)}
-                className={[
-                  "flex items-center gap-4 px-7 py-6 cursor-pointer border-none text-left",
-                  "transition-all duration-200 shrink-0",
-                  "mb-0.5",
-                  active === i
-                    ? "bg-[#1a2744] border-l-4 border-[#e8c84a]"
-                    : "bg-[#f0ede6] border-l-4 border-transparent hover:bg-[#e8e4dc]",
-                ].join(" ")}
+              <p className="mb-6 mt-3 text-sm leading-7 text-[#59566b]">
+                {course.description}
+              </p>
+
+              <WebsiteDisclosure
+                title="Nội dung học"
+                className="mt-auto border-t border-[#ded9ec] pt-3"
               >
-                <span
-                  className={`leading-none min-w-[44px] transition-colors duration-200 ${
-                    active === i
-                      ? "text-[#e8c84a]"
-                      : "text-[#1a2744]"
-                  }`}
-                  style={{
-                    fontFamily: "Georgia, serif",
-                    fontSize: 28,
-                    fontWeight: 700,
-                  }}
+                <ul className="space-y-4 text-sm leading-7 text-[#59566b]">
+                  {course.skills.map((skill) => (
+                    <li key={skill} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-[#8276b5]"
+                      />
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
+                    `Tư vấn khóa tiếng Đức ${course.level}`,
+                  )}`}
+                  className="mt-5 inline-block text-sm font-semibold text-[#393381] underline decoration-[#b4acd2] underline-offset-4 hover:decoration-[#393381]"
                 >
-                  {l.code}
-                </span>
-
-                <span
-                  className={`text-[14px] font-semibold tracking-[0.02em] transition-colors duration-200 ${
-                    active === i
-                      ? "text-white/80"
-                      : "text-[#5a5248]"
-                  }`}
-                >
-                  {l.title}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* Detail panel */}
-          <div className="bg-[#1a2744] p-14 flex flex-col justify-center">
-
-            <div className="text-white/40 text-[12px] uppercase tracking-[0.2em] font-semibold mb-2">
-              Lorem Ipsum
-            </div>
-
-            <div
-              className="text-[#e8c84a] leading-none mb-6"
-              style={{
-                fontFamily: "Georgia, serif",
-                fontSize: 80,
-                fontWeight: 700,
-              }}
-            >
-              {level.code}
-            </div>
-
-            <h3
-              className="text-white mb-5"
-              style={{
-                fontFamily: "Georgia, serif",
-                fontSize: 32,
-                fontWeight: 700,
-              }}
-            >
-              {level.title}
-            </h3>
-
-            <p className="text-white/65 text-[17px] leading-[1.8] mb-10 max-w-[480px]">
-              {level.desc}
-            </p>
-
-            {/* Meta row */}
-            <div className="flex flex-wrap items-center gap-10">
-
-              <div>
-                <div className="text-white/40 text-[12px] uppercase tracking-[0.14em] mb-1.5">
-                  Lorem
-                </div>
-
-                <div className="text-white text-[22px] font-bold">
-                  {level.weeks} Ipsum
-                </div>
-              </div>
-
-              <div className="w-px h-12 bg-white/15" />
-
-              <div>
-                <div className="text-white/40 text-[12px] uppercase tracking-[0.14em] mb-1.5">
-                  Dolor
-                </div>
-
-                <div className="text-white text-[22px] font-bold">
-                  {level.weeks * 4}+ Sit
-                </div>
-              </div>
-
-              <a
-                href="#kontakt"
-                className="ml-auto inline-block bg-[#e8c84a] text-[#1a2744]
-                           text-[14px] font-bold px-7 py-3.5
-                           tracking-[0.04em] no-underline shrink-0
-                           hover:bg-[#f0d45a]
-                           transition-colors duration-200"
-              >
-                Lorem Ipsum
-              </a>
-
-            </div>
-          </div>
-
-        </div>
+                  Hỏi về khóa {course.level}
+                </a>
+              </WebsiteDisclosure>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </WebsiteSection>
   );
 }

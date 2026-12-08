@@ -9,6 +9,9 @@ interface RevealProps {
   children: ReactNode;
   delay?: number;
   direction?: "up" | "left" | "right" | "none";
+  distance?: number;
+  duration?: number;
+  once?: boolean;
   className?: string;
 }
 
@@ -16,21 +19,29 @@ export function Reveal({
   children,
   delay = 0,
   direction = "up",
+  distance = 24,
+  duration = 700,
+  once = false,
   className = "",
 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const boundaryRef = useRef<HTMLDivElement>(null);
+  const animationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const element = ref.current;
+    const currentBoundary = boundaryRef.current;
+    const currentAnimation = animationRef.current;
 
-    if (!element) return;
+    if (!currentBoundary || !currentAnimation) return;
 
-    const reducedMotion = window.matchMedia(
+    const boundary: HTMLDivElement = currentBoundary;
+    const element: HTMLDivElement = currentAnimation;
+
+    const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
 
     if (
-      reducedMotion.matches ||
+      motionPreference.matches ||
       !("IntersectionObserver" in window)
     ) {
       return;
@@ -38,44 +49,82 @@ export function Reveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          element.dataset.reveal = "visible";
-          observer.disconnect();
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            element.dataset.reveal = "visible";
+
+            if (once) {
+              observer.disconnect();
+            }
+          } else if (!once) {
+            element.dataset.reveal = "pending";
+          }
         }
       },
       {
         threshold: 0,
-        rootMargin: "0px 0px -32px 0px",
+        rootMargin: "0px 0px -24px 0px",
       },
     );
 
+    function handleMotionChange() {
+      if (motionPreference.matches) {
+        element.dataset.reveal = "visible";
+        observer.disconnect();
+      }
+    }
+
     element.dataset.reveal = "pending";
-    observer.observe(element);
+
+    // Theo dõi wrapper đứng yên, không theo dõi phần đang chuyển động.
+    observer.observe(boundary);
+
+    motionPreference.addEventListener(
+      "change",
+      handleMotionChange,
+    );
 
     return () => {
       observer.disconnect();
+
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionChange,
+      );
+
       delete element.dataset.reveal;
     };
-  }, []);
+  }, [once]);
+
+  const safeDistance = Math.min(Math.max(distance, 0), 40);
 
   const style = {
     "--reveal-delay": `${Math.min(Math.max(delay, 0), 300)}ms`,
+    "--reveal-duration": `${Math.min(Math.max(duration, 200), 1000)}ms`,
+
     "--reveal-x":
       direction === "left"
-        ? "-18px"
+        ? `${-safeDistance}px`
         : direction === "right"
-          ? "18px"
+          ? `${safeDistance}px`
           : "0px",
-    "--reveal-y": direction === "up" ? "18px" : "0px",
+
+    "--reveal-y":
+      direction === "up" ? `${safeDistance}px` : "0px",
   } as CSSProperties;
 
   return (
     <div
-      ref={ref}
-      className={`website-reveal ${className}`}
-      style={style}
+      ref={boundaryRef}
+      className={`min-w-0 ${className}`}
     >
-      {children}
+      <div
+        ref={animationRef}
+        className="website-reveal h-full"
+        style={style}
+      >
+        {children}
+      </div>
     </div>
   );
 }

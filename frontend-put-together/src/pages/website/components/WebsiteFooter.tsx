@@ -1,110 +1,84 @@
-import { FOOTER_COLUMNS } from "./Constants";
-
-const CONTACT_LINES = [
-  "Lorem ipsum dolor sit amet",
-  "consectetur@adipiscing.elit",
-  "+00 123 456 789",
-];
-
-const LEGAL_LINKS = ["Lorem", "Ipsum", "Dolor"];
+import { Link } from "react-router-dom";
+import { CONTACT, COURSES, SOCIAL } from "./Constants";
 
 export default function WebsiteFooter() {
+  const socialLinks = [
+    { label: "Facebook LILA", href: SOCIAL.facebook },
+    { label: "Nhóm cộng đồng", href: SOCIAL.community },
+    { label: "Tiếng Đức mỗi ngày", href: SOCIAL.dailyGerman },
+  ].filter((item) => item.href);
+
   return (
-    <footer id="kontakt" className="bg-[#12182e] text-white">
-      <div className="mx-auto max-w-[1280px] px-8 pt-20 pb-10">
-
-        {/* Main grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.8fr_1fr_1fr_1fr] gap-16 pb-16 border-b border-white/[0.08]">
-
-          {/* Brand column */}
+    <footer className="border-t-4 border-[#edc52f] bg-[#211c57] py-12 text-white">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            {/* Logo */}
-            <div className="flex items-center gap-3 mb-6">
-              <div
-                className="w-10 h-10 bg-[#e8c84a] flex items-center justify-center
-                           text-[#1a2744] text-[13px] font-bold tracking-widest shrink-0"
-                style={{ fontFamily: "Georgia, serif" }}
-              >
-                LI
-              </div>
+            <Link to="/" className="text-base font-bold">
+              LILA Deutsch Sprachschule
+            </Link>
 
-              <div
-                className="text-[17px] font-bold text-white"
-                style={{ fontFamily: "Georgia, serif" }}
-              >
-                Lorem Ipsum
-              </div>
-            </div>
-
-            <p className="text-white/45 text-[14px] leading-[1.8] mb-7 max-w-[280px]">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-              sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-              Ut enim ad minim veniam quis nostrud exercitation ullamco laboris.
+            <p className="mt-4 text-sm leading-7 text-white/80">
+              Leipzig – sắp khai trương
+              <br />
+              Bad Hersfeld · Dudenstraße 1
+              <br />
+              Hải Phòng
             </p>
-
-            {/* Contact */}
-            <div className="flex flex-col gap-2">
-              {CONTACT_LINES.map((line) => (
-                <div key={line} className="text-white/40 text-[13px]">
-                  {line}
-                </div>
-              ))}
-            </div>
-
-            {/* CTA */}
-            <a
-              href="#"
-              className="mt-8 inline-block bg-[#e8c84a] text-[#1a2744] text-[13px] font-bold
-                         px-5 py-2.5 tracking-[0.04em] no-underline
-                         hover:bg-[#f0d45a] transition-colors duration-200"
-            >
-              Lorem Ipsum
-            </a>
           </div>
 
-          {/* Link columns */}
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading}>
-              <div className="text-[11px] uppercase tracking-[0.2em] text-white/35 font-semibold mb-5">
-                {col.heading}
-              </div>
-
-              <div className="flex flex-col gap-3">
-                {col.links.map((link) => (
+          <div>
+            <h2 className="text-sm font-bold">Khóa học</h2>
+            <ul className="mt-4 space-y-3 text-sm text-white/80">
+              {COURSES.map((course) => (
+                <li key={course.level}>
                   <a
-                    key={link}
-                    href="#"
-                    className="text-[14px] text-white/55 no-underline
-                               hover:text-[#e8c84a] transition-colors duration-200"
+                    href={`#khoa-${course.level.toLowerCase()}`}
+                    className="hover:text-[#edc52f]"
                   >
-                    {link}
+                    Tiếng Đức {course.level}
                   </a>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        {/* Bottom bar */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8">
-          <p className="text-white/25 text-[13px] m-0">
-            © 2026 Lorem Ipsum. Lorem ipsum dolor sit amet.
-          </p>
+          <div>
+            <h2 className="text-sm font-bold">Du học & Visa</h2>
+            <ul className="mt-4 space-y-3 text-sm text-white/80">
+              <li><a href="#visa-tieng">Học tiếng</a></li>
+              <li><a href="#visa-hoc-nghe">Học nghề</a></li>
+              <li><a href="#visa-dai-hoc">Làm việc</a></li>
+              <li><a href="#visa-du-hoc">Đại học</a></li>
+            </ul>
+          </div>
 
-          <div className="flex gap-6">
-            {LEGAL_LINKS.map((link) => (
+          <div>
+            <h2 className="text-sm font-bold">Liên hệ</h2>
+
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="mt-4 block break-words text-sm text-white/80 hover:text-[#edc52f]"
+            >
+              {CONTACT.email}
+            </a>
+
+            {socialLinks.map((item) => (
               <a
-                key={link}
-                href="#"
-                className="text-[13px] text-white/25 no-underline
-                           hover:text-white/60 transition-colors duration-200"
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 block text-sm text-white/80 hover:text-[#edc52f]"
               >
-                {link}
+                {item.label} ↗
               </a>
             ))}
           </div>
         </div>
 
+        <div className="mt-10 border-t border-white/15 pt-6 text-xs text-white/70">
+          © {new Date().getFullYear()} LILA Deutsch Sprachschule
+        </div>
       </div>
     </footer>
   );

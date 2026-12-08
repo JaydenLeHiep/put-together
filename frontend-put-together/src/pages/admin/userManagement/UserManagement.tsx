@@ -5,6 +5,13 @@ import CourseAccessModal from "./CourseAccessModal";
 import UserManagementEmptyState from "./UserManagementEmptyState";
 import { useUserManagementPage } from "./useUserManagementPage";
 
+import {
+  updateUserRole,
+  deactivateUser,
+  activateUser,
+  resetUserPassword,
+} from "../../../services/userService";
+
 export default function UserManagement() {
   const {
     loading,
@@ -102,8 +109,12 @@ export default function UserManagement() {
               loadingDetails={loadingDetails}
               selectedInitial={selectedInitial}
               isActive={isActive}
-              onCopyId={async () => navigator.clipboard.writeText(selected.id)}
-              onCopyEmail={async () => navigator.clipboard.writeText(selected.email)}
+              onCopyId={async () =>
+                navigator.clipboard.writeText(selected.id)
+              }
+              onCopyEmail={async () =>
+                navigator.clipboard.writeText(selected.email)
+              }
               onOpenAccessModal={openAccessModal}
               showAccessButton={isTargetStudent}
               actionBusy={actionBusy}
@@ -120,25 +131,22 @@ export default function UserManagement() {
               onSaveRole={() =>
                 runAction(async () => {
                   if (!selected?.id) return;
-                  await import("../../../services/userService").then(({ updateUserRole }) =>
-                    updateUserRole(selected.id, roleDraft)
-                  );
+
+                  await updateUserRole(selected.id, roleDraft);
                 })
               }
               onDeactivate={() =>
                 runAction(async () => {
                   if (!selected?.id) return;
-                  await import("../../../services/userService").then(({ deactivateUser }) =>
-                    deactivateUser(selected.id)
-                  );
+
+                  await deactivateUser(selected.id);
                 })
               }
               onActivate={() =>
                 runAction(async () => {
                   if (!selected?.id) return;
-                  await import("../../../services/userService").then(({ activateUser }) =>
-                    activateUser(selected.id)
-                  );
+
+                  await activateUser(selected.id);
                 })
               }
               pwDraft={pwDraft}
@@ -147,17 +155,19 @@ export default function UserManagement() {
               onPwRepeatChange={setPwRepeat}
               showPwNew={showPwNew}
               showPwRepeat={showPwRepeat}
-              onToggleShowPwNew={() => setShowPwNew((s) => !s)}
-              onToggleShowPwRepeat={() => setShowPwRepeat((s) => !s)}
+              onToggleShowPwNew={() => setShowPwNew((value) => !value)}
+              onToggleShowPwRepeat={() =>
+                setShowPwRepeat((value) => !value)
+              }
               canResetPw={canResetPw}
               pwTooShort={pwTooShort}
               pwMismatch={pwMismatch}
               onResetPassword={() =>
                 runAction(async () => {
                   if (!selected?.id) return;
-                  await import("../../../services/userService").then(({ resetUserPassword }) =>
-                    resetUserPassword(selected.id, pwDraft.trim())
-                  );
+
+                  await resetUserPassword(selected.id, pwDraft.trim());
+
                   setPwDraft("");
                   setPwRepeat("");
                   setShowPwNew(false);
