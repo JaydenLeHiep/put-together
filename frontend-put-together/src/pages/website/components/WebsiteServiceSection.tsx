@@ -1,89 +1,56 @@
-import { useState } from "react";
-import { SERVICES, type Service } from "./Constants";
-import { Reveal } from "../components/Hooks";
-
-function ServiceCard({ service, delay }: { service: Service; delay: number }) {
-  const [hovered, setHovered] = useState(false);
-
-  return (
-    <Reveal delay={delay} className="h-full">
-      <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className={[
-          "h-full min-h-[190px] p-8 cursor-default transition-all duration-220 border-t-2",
-          "flex flex-col justify-start",
-          hovered
-            ? "bg-white border-t-[#e8c84a]"
-            : "bg-[#FCFBF8] border-t-transparent",
-        ].join(" ")}
-      >
-        <div className="text-[28px] mb-4">{service.icon}</div>
-
-        <div className="text-[15px] font-bold text-[#1a2744] mb-2 leading-snug">
-          {service.title}
-        </div>
-
-        <div className="text-[13px] text-[#6a6258] leading-[1.65]">
-          {service.desc}
-        </div>
-      </div>
-    </Reveal>
-  );
-}
+import { useWebsiteI18n } from "../i18n";
+import { VISA_SERVICES } from "./Constants";
+import { Reveal } from "./Hooks";
+import WebsiteDisclosure from "./WebsiteDisclosure";
+import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteServiceSection() {
+  const { t } = useWebsiteI18n();
+
   return (
-    <section id="service" className="bg-[#f0ede6] py-24 px-8">
-      <div className="mx-auto max-w-[1280px]">
-        <div className="grid lg:grid-cols-[360px_1fr] gap-20 items-start">
-          {/* Left — copy */}
-          <Reveal>
-            <div>
-              <div className="text-[12px] uppercase tracking-[0.22em] text-[#8a8070] font-semibold mb-4">
-                Lorem Ipsum
+    <WebsiteSection
+      id="visa"
+      eyebrow="Du học & Visa"
+      title="Chuẩn bị lộ trình phù hợp với bạn"
+      description="Tư vấn theo nền tảng học vấn, kinh nghiệm, trình độ tiếng Đức và mục tiêu cá nhân."
+      muted
+    >
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        {VISA_SERVICES.map((service, index) => (
+          <Reveal
+            key={service.id}
+            direction={index % 2 === 0 ? "left" : "right"}
+            distance={22}
+            duration={650}
+            delay={(index % 2) * 70}
+          >
+            <WebsiteDisclosure
+              id={service.id}
+              number={String(index + 1).padStart(2, "0")}
+              title={t(service.title)}
+              className="rounded-lg border border-[#e3e0ec] bg-white px-5 pb-3 pt-4"
+            >
+              <div className="border-t border-[#efedf5] pb-3 pt-4">
+                <p className="text-sm leading-7 text-[#59566b]">
+                  {t(service.description)}
+                </p>
+
+                <a
+                  href="#lien-he"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#393381] hover:underline"
+                >
+                  {t("Liên hệ tư vấn")}
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
-
-              <h2
-                className="text-[#1a2744] leading-[1.2] mb-7"
-                style={{
-                  fontFamily: "Georgia, serif",
-                  fontSize: "clamp(30px, 3vw, 44px)",
-                  fontWeight: 700,
-                }}
-              >
-                Lorem ipsum dolor sit amet consectetur.
-              </h2>
-
-              <p className="text-[#5a5248] text-[16px] leading-[1.8] mb-10">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-                sed do eiusmod tempor incididunt ut labore et dolore magna
-                aliqua. Ut enim ad minim veniam.
-              </p>
-
-              <a
-                href="#kontakt"
-                className="inline-flex items-center gap-2.5 bg-[#1a2744] text-white text-[14px]
-                           font-semibold px-7 py-3.5 tracking-[0.04em] no-underline
-                           hover:bg-[#2a3a60] transition-colors duration-200"
-              >
-                Lorem Ipsum
-              </a>
-            </div>
+            </WebsiteDisclosure>
           </Reveal>
-
-          {/* Right — service grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-0.5 items-stretch">
-            {SERVICES.map((service, i) => (
-              <ServiceCard
-                key={service.title}
-                service={service}
-                delay={i * 60}
-              />
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
-    </section>
+
+      <p className="mt-7 max-w-[90ch] text-[13px] leading-6 text-[#6b677c]">
+        {t("Điều kiện phụ thuộc vào hồ sơ, mục đích lưu trú và quy định hiện hành. LILA hỗ trợ tư vấn và chuẩn bị giấy tờ. Quyết định cấp visa thuộc thẩm quyền của các cơ quan Đức có trách nhiệm.")}
+      </p>
+    </WebsiteSection>
   );
 }
