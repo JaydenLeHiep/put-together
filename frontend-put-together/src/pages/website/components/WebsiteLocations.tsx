@@ -1,8 +1,11 @@
+import { useWebsiteI18n } from "../i18n";
 import { CONTACT, LOCATIONS } from "./Constants";
 import { Reveal } from "./Hooks";
 import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteLocations() {
+  const { t } = useWebsiteI18n();
+
   return (
     <WebsiteSection id="dia-diem" title="Ba địa điểm – một hành trình">
       <div className="grid gap-5 md:grid-cols-3">
@@ -25,7 +28,7 @@ export default function WebsiteLocations() {
               {location.image ? (
                 <img
                   src={location.image}
-                  alt={`Không gian học tập tại LILA ${location.name}`}
+                  alt={t("Không gian học tập tại LILA {location}", { location: location.name })}
                   loading="lazy"
                   decoding="async"
                   width={800}
@@ -35,17 +38,17 @@ export default function WebsiteLocations() {
               ) : (
                 <div className="flex aspect-[8/5] flex-col items-center justify-center bg-[#393381] p-6 text-center">
                   <p className="text-xs font-bold tracking-widest text-[#edc52f]">
-                    ĐANG HOÀN THIỆN
+                    {t("ĐANG HOÀN THIỆN")}
                   </p>
                   <p className="mt-3 text-2xl font-bold text-white">
-                    Sắp khai trương
+                    {t("Sắp khai trương")}
                   </p>
                 </div>
               )}
 
               <div className="p-6">
                 <p className="text-[10px] font-bold tracking-wide text-[#393381]">
-                  {location.tag}
+                  {t(location.tag)}
                 </p>
 
                 <h3 className="mt-2 text-xl font-bold text-[#211e35]">
@@ -53,7 +56,7 @@ export default function WebsiteLocations() {
                 </h3>
 
                 <p className="mt-3 text-sm leading-7 text-[#59566b]">
-                  {location.description}
+                  {t(location.description)}
                 </p>
 
                 {location.name === "Bad Hersfeld" && (

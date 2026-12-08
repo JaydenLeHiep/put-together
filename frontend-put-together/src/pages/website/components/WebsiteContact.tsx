@@ -1,15 +1,21 @@
+import { useWebsiteI18n } from "../i18n";
 import { CONTACT } from "./Constants";
 import { Reveal } from "./Hooks";
 
 export default function WebsiteContact() {
-  const subject = encodeURIComponent("Đặt lịch tư vấn với LILA");
+  const { t } = useWebsiteI18n();
 
+  const subject = encodeURIComponent(t("Đặt lịch tư vấn với LILA"));
   const body = encodeURIComponent(
-    "Xin chào LILA,\n\n" +
-      "Tôi muốn được tư vấn về:\n" +
-      "Trình độ tiếng Đức hiện tại:\n" +
-      "Thời gian có thể liên hệ:\n\n" +
-      "Xin cảm ơn.",
+    [
+      t("Xin chào LILA,"),
+      "",
+      t("Tôi muốn được tư vấn về:"),
+      t("Trình độ tiếng Đức hiện tại:"),
+      t("Thời gian có thể liên hệ:"),
+      "",
+      t("Xin cảm ơn."),
+    ].join("\n"),
   );
 
   return (
@@ -25,12 +31,11 @@ export default function WebsiteContact() {
           className="min-w-0 flex-1"
         >
           <h2 className="text-2xl font-extrabold tracking-tight text-[#211e35]">
-            Chưa biết bắt đầu từ đâu?
+            {t("Chưa biết bắt đầu từ đâu?")}
           </h2>
 
           <p className="mt-3 max-w-2xl text-sm leading-7 text-[#302b40]">
-            Gửi email để trao đổi mục tiêu và hẹn thời gian tư vấn
-            phù hợp với bạn.
+            {t("Gửi email để trao đổi mục tiêu và hẹn thời gian tư vấn phù hợp với bạn.")}
           </p>
 
           <a
@@ -52,7 +57,7 @@ export default function WebsiteContact() {
             href={`mailto:${CONTACT.email}?subject=${subject}&body=${body}`}
             className="website-button inline-flex min-h-12 items-center justify-center rounded bg-[#211c57] px-6 py-3 text-sm font-bold text-white hover:bg-[#393381]"
           >
-            Đặt lịch tư vấn →
+            {t("Đặt lịch tư vấn")} →
           </a>
         </Reveal>
       </div>

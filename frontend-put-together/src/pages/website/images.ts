@@ -8,7 +8,7 @@ import city from "../../assets/General_Images/1.webp";
 import trip from "../../assets/General_Images/16.webp";
 import oktoberfest from "../../assets/General_Images/3.webp";
 import exchange from "../../assets/General_Images/2.webp";
-import evening from "../../assets/General_Images/22.webp";
+import evening from "../../assets/General_Images/9.webp";
 
 // Bad Hersfeld
 import badHersfeld from "../../assets/Bad_Hersfeld/27.webp";

@@ -1,3 +1,4 @@
+import { useWebsiteI18n } from "../i18n";
 import type { ReactNode } from "react";
 import { Reveal } from "./Hooks";
 
@@ -18,6 +19,8 @@ export default function WebsiteSection({
   muted = false,
   children,
 }: WebsiteSectionProps) {
+  const { t } = useWebsiteI18n();
+
   return (
     <section
       id={id}
@@ -30,17 +33,17 @@ export default function WebsiteSection({
           <div className="mb-9 max-w-3xl sm:mb-10">
             {eyebrow && (
               <p className="mb-3 text-[11px] font-bold uppercase leading-6 tracking-[0.14em] text-[#393381]">
-                {eyebrow}
+                {t(eyebrow)}
               </p>
             )}
 
             <h2 className="website-heading text-2xl font-bold leading-[1.3] tracking-tight text-[#211e35] sm:text-3xl">
-              {title}
+              {t(title)}
             </h2>
 
             {description && (
               <p className="mt-4 max-w-[68ch] text-[15px] leading-7 text-[#59566b] sm:text-base">
-                {description}
+                {t(description)}
               </p>
             )}
           </div>

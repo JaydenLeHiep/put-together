@@ -1,3 +1,4 @@
+import { useWebsiteI18n } from "../i18n";
 import type { WebsitePhoto } from "./Constants";
 import { Reveal } from "./Hooks";
 import WebsiteCaption from "./WebsiteCaption";
@@ -22,6 +23,8 @@ export default function WebsiteGallery({
   muted = false,
   mosaic = false,
 }: WebsiteGalleryProps) {
+  const { t } = useWebsiteI18n();
+
   return (
     <WebsiteSection
       id={id}
@@ -70,7 +73,7 @@ export default function WebsiteGallery({
               <figure className="website-photo relative aspect-[4/3] overflow-hidden rounded-lg lg:aspect-auto lg:h-full">
                 <img
                   src={photo.src}
-                  alt={photo.alt}
+                  alt={t(photo.alt)}
                   loading="lazy"
                   decoding="async"
                   width={1000}
@@ -85,7 +88,7 @@ export default function WebsiteGallery({
                 <div className="overflow-hidden rounded-lg">
                   <img
                     src={photo.src}
-                    alt={photo.alt}
+                    alt={t(photo.alt)}
                     loading="lazy"
                     decoding="async"
                     width={1000}

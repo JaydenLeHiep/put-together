@@ -1,8 +1,11 @@
+import { useWebsiteI18n } from "../i18n";
 import { GUIDES, SOCIAL } from "./Constants";
 import { Reveal } from "./Hooks";
 import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteNewsSection() {
+  const { t } = useWebsiteI18n();
+
   return (
     <WebsiteSection
       id="cam-nang"
@@ -22,15 +25,15 @@ export default function WebsiteNewsSection() {
           >
             <article className="h-full rounded-lg bg-white p-6">
               <p className="text-[10px] font-bold tracking-wide text-[#393381]">
-                {guide.category}
+                {t(guide.category)}
               </p>
 
               <h3 className="mt-3 text-base font-bold leading-6 text-[#211e35]">
-                {guide.title}
+                {t(guide.title)}
               </h3>
 
               <p className="mt-3 text-sm leading-6 text-[#59566b]">
-                {guide.description}
+                {t(guide.description)}
               </p>
             </article>
           </Reveal>
@@ -47,7 +50,7 @@ export default function WebsiteNewsSection() {
               rel="noreferrer"
               className="website-button inline-flex min-h-11 items-center rounded border border-[#393381] bg-white px-5 py-3 text-sm font-semibold text-[#393381]"
             >
-              Tham gia nhóm cộng đồng ↗
+              {t("Tham gia nhóm cộng đồng")} ↗
             </a>
           )}
 
@@ -58,7 +61,7 @@ export default function WebsiteNewsSection() {
               rel="noreferrer"
               className="website-button inline-flex min-h-11 items-center rounded border border-[#393381] bg-white px-5 py-3 text-sm font-semibold text-[#393381]"
             >
-              Tiếng Đức mỗi ngày ↗
+              {t("Tiếng Đức mỗi ngày")} ↗
             </a>
           )}
         </div>

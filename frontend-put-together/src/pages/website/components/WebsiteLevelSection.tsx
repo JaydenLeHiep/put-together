@@ -1,9 +1,12 @@
+import { useWebsiteI18n } from "../i18n";
 import { COURSES, CONTACT } from "./Constants";
 import { Reveal } from "./Hooks";
 import WebsiteDisclosure from "./WebsiteDisclosure";
 import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteLevelSection() {
+  const { t } = useWebsiteI18n();
+
   return (
     <WebsiteSection
       id="khoa-hoc"
@@ -29,15 +32,15 @@ export default function WebsiteLevelSection() {
               </p>
 
               <h3 className="mt-3 text-base font-bold leading-6 text-[#211e35] sm:min-h-12">
-                {course.title}
+                {t(course.title)}
               </h3>
 
               <p className="mb-6 mt-3 text-sm leading-7 text-[#59566b]">
-                {course.description}
+                {t(course.description)}
               </p>
 
               <WebsiteDisclosure
-                title="Nội dung học"
+                title={t("Nội dung học")}
                 className="mt-auto border-t border-[#ded9ec] pt-3"
               >
                 <ul className="space-y-4 text-sm leading-7 text-[#59566b]">
@@ -47,18 +50,18 @@ export default function WebsiteLevelSection() {
                         aria-hidden="true"
                         className="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-[#8276b5]"
                       />
-                      <span>{skill}</span>
+                      <span>{t(skill)}</span>
                     </li>
                   ))}
                 </ul>
 
                 <a
                   href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
-                    `Tư vấn khóa tiếng Đức ${course.level}`,
+                    t("Tư vấn khóa tiếng Đức {level}", { level: course.level }),
                   )}`}
                   className="mt-5 inline-block text-sm font-semibold text-[#393381] underline decoration-[#b4acd2] underline-offset-4 hover:decoration-[#393381]"
                 >
-                  Hỏi về khóa {course.level}
+                  {t("Hỏi về khóa {level}", { level: course.level })}
                 </a>
               </WebsiteDisclosure>
             </article>
