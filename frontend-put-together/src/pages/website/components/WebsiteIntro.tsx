@@ -1,60 +1,62 @@
-import { ACCREDITATIONS } from "./Constants";
 import { Reveal } from "./Hooks";
+import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteIntro() {
   return (
-    <section className="bg-[#FCFBF8] py-24 px-8">
-      <div className="mx-auto max-w-[1280px] grid lg:grid-cols-2 gap-24 items-start">
-        {/* Left */}
-        <Reveal direction="left">
-          <div className="text-[12px] uppercase tracking-[0.22em] text-[#8a8070] font-semibold mb-5">
-            Lorem Ipsum
+    <WebsiteSection
+      id="ve-lila"
+      eyebrow="Về LILA"
+      title="Chúng tôi không chỉ dạy một ngôn ngữ. Chúng tôi chuẩn bị cho tương lai."
+    >
+      <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+        <Reveal direction="left" distance={28} duration={750}>
+          <div className="space-y-5 text-base leading-8 text-[#59566b]">
+            <p>
+              Hành trình của LILA bắt đầu năm 2012 tại Hải Phòng.
+              Từ năm 2015, trường chính thức mang tên LILA Deutsch
+              Sprachschule.
+            </p>
+
+            <p>
+              Năm 2021, LILA mở cơ sở đầu tiên tại Đức ở Bad Hersfeld.
+              Tại đây, học viên tiếp tục học tiếng, tìm hiểu văn hóa và
+              làm quen với cuộc sống hằng ngày.
+            </p>
+
+            <p>
+              Chúng tôi chú trọng cả bốn kỹ năng Nghe, Nói, Đọc và Viết,
+              kết hợp kiến thức ngôn ngữ với các tình huống thực tế.
+              Mục tiêu là giúp học viên tự tin và chủ động hơn trong
+              cuộc sống, học tập và công việc.
+            </p>
           </div>
-
-          <h2
-            className="text-[#1a2744] leading-[1.2] mb-8"
-            style={{
-              fontFamily: "Georgia, serif",
-              fontSize: "clamp(32px, 3.5vw, 48px)",
-              fontWeight: 700,
-            }}
-          >
-            Lorem ipsum dolor sit amet consectetur adipiscing elit.
-          </h2>
-
-          <div className="w-14 h-[3px] bg-[#e8c84a]" />
         </Reveal>
 
-        {/* Right */}
-        <Reveal direction="right" delay={100}>
-          <p className="text-[#5a5248] text-[17px] leading-[1.85] mb-7">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit,
-            sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-            nisi ut aliquip ex ea commodo consequat.
-          </p>
-
-          <p className="text-[#5a5248] text-[17px] leading-[1.85] mb-10">
-            Duis aute irure dolor in reprehenderit in voluptate velit esse
-            cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-            cupidatat non proident, sunt in culpa qui officia deserunt mollit
-            anim id est laborum.
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            {ACCREDITATIONS.map((badge) => (
-              <div
-                key={badge}
-                className="border border-[#d4cfc4] px-4 py-2 text-[12px]
-                           font-semibold text-[#1a2744]
-                           tracking-[0.06em]"
-              >
-                {badge}
+        <Reveal
+          direction="up"
+          distance={24}
+          duration={750}
+          delay={100}
+        >
+          <dl className="grid grid-cols-2 gap-7">
+            {[
+              ["2012", "bắt đầu tại Hải Phòng"],
+              ["2021", "mở cơ sở tại Đức"],
+              ["A1–B2", "theo khung GER"],
+              ["4", "kỹ năng ngôn ngữ"],
+            ].map(([value, label]) => (
+              <div key={label} className="border-l-2 border-[#393381] pl-4">
+                <dt className="text-3xl font-extrabold text-[#393381]">
+                  {value}
+                </dt>
+                <dd className="mt-2 text-sm leading-6 text-[#59566b]">
+                  {label}
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Reveal>
       </div>
-    </section>
+    </WebsiteSection>
   );
 }
