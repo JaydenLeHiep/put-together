@@ -1,7 +1,10 @@
+import { useWebsiteI18n } from "../i18n";
 import { Reveal } from "./Hooks";
 import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteIntro() {
+  const { t } = useWebsiteI18n();
+
   return (
     <WebsiteSection
       id="ve-lila"
@@ -12,22 +15,15 @@ export default function WebsiteIntro() {
         <Reveal direction="left" distance={28} duration={750}>
           <div className="space-y-5 text-base leading-8 text-[#59566b]">
             <p>
-              Hành trình của LILA bắt đầu năm 2012 tại Hải Phòng.
-              Từ năm 2015, trường chính thức mang tên LILA Deutsch
-              Sprachschule.
+              {t("Hành trình của LILA bắt đầu năm 2012 tại Hải Phòng. Từ năm 2015, trường chính thức mang tên LILA Deutsch Sprachschule.")}
             </p>
 
             <p>
-              Năm 2021, LILA mở cơ sở đầu tiên tại Đức ở Bad Hersfeld.
-              Tại đây, học viên tiếp tục học tiếng, tìm hiểu văn hóa và
-              làm quen với cuộc sống hằng ngày.
+              {t("Năm 2021, LILA mở cơ sở đầu tiên tại Đức ở Bad Hersfeld. Tại đây, học viên tiếp tục học tiếng, tìm hiểu văn hóa và làm quen với cuộc sống hằng ngày.")}
             </p>
 
             <p>
-              Chúng tôi chú trọng cả bốn kỹ năng Nghe, Nói, Đọc và Viết,
-              kết hợp kiến thức ngôn ngữ với các tình huống thực tế.
-              Mục tiêu là giúp học viên tự tin và chủ động hơn trong
-              cuộc sống, học tập và công việc.
+              {t("Chúng tôi chú trọng cả bốn kỹ năng Nghe, Nói, Đọc và Viết, kết hợp kiến thức ngôn ngữ với các tình huống thực tế. Mục tiêu là giúp học viên tự tin và chủ động hơn trong cuộc sống, học tập và công việc.")}
             </p>
           </div>
         </Reveal>
@@ -50,7 +46,7 @@ export default function WebsiteIntro() {
                   {value}
                 </dt>
                 <dd className="mt-2 text-sm leading-6 text-[#59566b]">
-                  {label}
+                  {t(label)}
                 </dd>
               </div>
             ))}

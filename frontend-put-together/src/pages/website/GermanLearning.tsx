@@ -1,3 +1,4 @@
+import { useWebsiteI18n } from "./i18n";
 import { useRef } from "react";
 import { useWebsiteScroll } from "./components/useWebsiteScroll";
 
@@ -13,6 +14,7 @@ import WebsiteNewsSection from "./components/WebsiteNewsSection";
 import WebsiteIntro from "./components/WebsiteIntro";
 import WebsiteContact from "./components/WebsiteContact";
 import WebsiteFooter from "./components/WebsiteFooter";
+import WebsiteFooterDetails from "./components/WebsiteFooterDetails";
 
 import {
   CLASSROOM_PHOTOS,
@@ -24,6 +26,8 @@ import {
 import "./components/website-animations.css";
 
 export default function GermanLearningWebsite() {
+  const { language, t } = useWebsiteI18n();
+
   const websiteRef = useRef<HTMLDivElement>(null);
 
   useWebsiteScroll(websiteRef);
@@ -31,7 +35,7 @@ export default function GermanLearningWebsite() {
   return (
     <div
       ref={websiteRef}
-      lang="vi"
+      lang={language}
       className="lila-website min-h-screen bg-white font-sans text-[#211e35]
                  [&_a:focus-visible]:outline
                  [&_a:focus-visible]:outline-2
@@ -43,7 +47,7 @@ export default function GermanLearningWebsite() {
         className="sr-only z-[100] bg-white p-4 text-[#393381]
                    focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
-        Đi đến nội dung chính
+        {t("Đi đến nội dung chính")}
       </a>
 
       <WebsiteNavbar />
@@ -92,6 +96,7 @@ export default function GermanLearningWebsite() {
         <WebsiteNewsSection />
         <WebsiteIntro />
         <WebsiteContact />
+        <WebsiteFooterDetails />
       </main>
 
       <WebsiteFooter />

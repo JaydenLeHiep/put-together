@@ -1,9 +1,12 @@
+import { useWebsiteI18n } from "../i18n";
 import { VISA_SERVICES } from "./Constants";
 import { Reveal } from "./Hooks";
 import WebsiteDisclosure from "./WebsiteDisclosure";
 import WebsiteSection from "./WebsiteSection";
 
 export default function WebsiteServiceSection() {
+  const { t } = useWebsiteI18n();
+
   return (
     <WebsiteSection
       id="visa"
@@ -24,19 +27,19 @@ export default function WebsiteServiceSection() {
             <WebsiteDisclosure
               id={service.id}
               number={String(index + 1).padStart(2, "0")}
-              title={service.title}
+              title={t(service.title)}
               className="rounded-lg border border-[#e3e0ec] bg-white px-5 pb-3 pt-4"
             >
               <div className="border-t border-[#efedf5] pb-3 pt-4">
                 <p className="text-sm leading-7 text-[#59566b]">
-                  {service.description}
+                  {t(service.description)}
                 </p>
 
                 <a
                   href="#lien-he"
                   className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#393381] hover:underline"
                 >
-                  Liên hệ tư vấn
+                  {t("Liên hệ tư vấn")}
                   <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -46,9 +49,7 @@ export default function WebsiteServiceSection() {
       </div>
 
       <p className="mt-7 max-w-[90ch] text-[13px] leading-6 text-[#6b677c]">
-        Điều kiện phụ thuộc vào hồ sơ, mục đích lưu trú và quy định hiện
-        hành. LILA hỗ trợ tư vấn và chuẩn bị giấy tờ. Quyết định cấp visa
-        thuộc thẩm quyền của các cơ quan Đức có trách nhiệm.
+        {t("Điều kiện phụ thuộc vào hồ sơ, mục đích lưu trú và quy định hiện hành. LILA hỗ trợ tư vấn và chuẩn bị giấy tờ. Quyết định cấp visa thuộc thẩm quyền của các cơ quan Đức có trách nhiệm.")}
       </p>
     </WebsiteSection>
   );

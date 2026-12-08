@@ -1,7 +1,10 @@
+import { useWebsiteI18n } from "../i18n";
 import { Link } from "react-router-dom";
 import { CONTACT, COURSES, SOCIAL } from "./Constants";
 
 export default function WebsiteFooter() {
+  const { t } = useWebsiteI18n();
+
   const socialLinks = [
     { label: "Facebook LILA", href: SOCIAL.facebook },
     { label: "Nhóm cộng đồng", href: SOCIAL.community },
@@ -18,7 +21,7 @@ export default function WebsiteFooter() {
             </Link>
 
             <p className="mt-4 text-sm leading-7 text-white/80">
-              Leipzig – sắp khai trương
+              {t("Leipzig – sắp khai trương")}
               <br />
               Bad Hersfeld · Dudenstraße 1
               <br />
@@ -27,7 +30,7 @@ export default function WebsiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold">Khóa học</h2>
+            <h2 className="text-sm font-bold">{t("Khóa học")}</h2>
             <ul className="mt-4 space-y-3 text-sm text-white/80">
               {COURSES.map((course) => (
                 <li key={course.level}>
@@ -35,7 +38,7 @@ export default function WebsiteFooter() {
                     href={`#khoa-${course.level.toLowerCase()}`}
                     className="hover:text-[#edc52f]"
                   >
-                    Tiếng Đức {course.level}
+                    {t("Tiếng Đức {level}", { level: course.level })}
                   </a>
                 </li>
               ))}
@@ -43,17 +46,17 @@ export default function WebsiteFooter() {
           </div>
 
           <div>
-            <h2 className="text-sm font-bold">Du học & Visa</h2>
+            <h2 className="text-sm font-bold">{t("Du học & Visa")}</h2>
             <ul className="mt-4 space-y-3 text-sm text-white/80">
-              <li><a href="#visa-tieng">Học tiếng</a></li>
-              <li><a href="#visa-hoc-nghe">Học nghề</a></li>
-              <li><a href="#visa-dai-hoc">Làm việc</a></li>
-              <li><a href="#visa-du-hoc">Đại học</a></li>
+              <li><a href="#visa-tieng">{t("Học tiếng")}</a></li>
+              <li><a href="#visa-hoc-nghe">{t("Học nghề")}</a></li>
+              <li><a href="#visa-dai-hoc">{t("Làm việc")}</a></li>
+              <li><a href="#visa-du-hoc">{t("Đại học")}</a></li>
             </ul>
           </div>
 
           <div>
-            <h2 className="text-sm font-bold">Liên hệ</h2>
+            <h2 className="text-sm font-bold">{t("Liên hệ")}</h2>
 
             <a
               href={`mailto:${CONTACT.email}`}
@@ -70,7 +73,7 @@ export default function WebsiteFooter() {
                 rel="noreferrer"
                 className="mt-3 block text-sm text-white/80 hover:text-[#edc52f]"
               >
-                {item.label} ↗
+                {t(item.label)} ↗
               </a>
             ))}
           </div>
